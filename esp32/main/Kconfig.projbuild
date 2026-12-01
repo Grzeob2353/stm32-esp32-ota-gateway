@@ -1,0 +1,28 @@
+menu "STM32 OTA Gateway Configuration"
+
+    config GATEWAY_WIFI_SSID
+        string "Wi-Fi STA SSID (leave empty to start SoftAP)"
+        default ""
+        help
+            If non-empty, ESP32 connects to this Wi-Fi network in Station mode.
+            If empty, ESP32 starts a standalone Wi-Fi Access Point (SoftAP).
+
+    config GATEWAY_WIFI_PASS
+        string "Wi-Fi STA Password"
+        default ""
+        help
+            Password for the Wi-Fi Station network.
+
+    config GATEWAY_AP_SSID
+        string "SoftAP SSID"
+        default "STM32-OTA-Gateway"
+        help
+            SSID of the fallback Wi-Fi Access Point when STA SSID is empty.
+
+    config GATEWAY_AP_PASS
+        string "SoftAP Password (min 8 chars, or empty for open)"
+        default "ota12345"
+        help
+            WPA2-PSK password for the SoftAP network.
+
+endmenu

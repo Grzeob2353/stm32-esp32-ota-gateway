@@ -1,0 +1,24 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "uart_link.c"
+        "stm32_ota.c"
+        "stm32_worker.c"
+        "dns_server.c"
+        "wifi_ota_server.c"
+        "../../common/src/crc16.c"
+        "../../common/src/proto.c"
+    INCLUDE_DIRS
+        "."
+        "../../common/include"
+    REQUIRES
+        esp_driver_uart
+        esp_driver_gpio
+        esp_wifi
+        esp_http_server
+        esp_netif
+        esp_event
+        nvs_flash
+        esp_rom
+        lwip
+)
